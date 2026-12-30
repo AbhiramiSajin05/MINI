@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Inventory - MediStock</title>
+</head>
+<body>
+
+    <h1>Update Inventory Item</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Item Name:</label>
+        <input type="text" name="item_name"
+               value="{{ item['item_name'] }}" required>
+        <br><br>
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="Medicine"
+                {% if item['category'] == 'Medicine' %}selected{% endif %}>
+                Medicine
+            </option>
+            <option value="Equipment"
+                {% if item['category'] == 'Equipment' %}selected{% endif %}>
+                Equipment
+            </option>
+        </select>
+        <br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity"
+               value="{{ item['quantity'] }}" min="0" required>
+        <br><br>
+
+        <label>Expiry Date:</label>
+        <input type="date" name="expiry_date"
+               value="{{ item['expiry_date'] or '' }}">
+        <br><br>
+
+        <label>Supplier:</label>
+        <input type="text" name="supplier"
+               value="{{ item['supplier'] or '' }}">
+        <br><br>
+
+        <button type="submit">Update Item</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('inventory') }}">Back to Inventory</a>
+
+</body>
+</html>

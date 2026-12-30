@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Inventory - MediStock</title>
+</head>
+<body>
+
+    <h1>Add Hospital Inventory</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Item Name:</label>
+        <input type="text" name="item_name" required>
+        <br><br>
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Medicine">Medicine</option>
+            <option value="Equipment">Equipment</option>
+        </select>
+        <br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="0" required>
+        <br><br>
+
+        <label>Expiry Date:</label>
+        <input type="date" name="expiry_date">
+        <br><br>
+
+        <label>Supplier:</label>
+        <input type="text" name="supplier">
+        <br><br>
+
+        <button type="submit">Add Item</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('inventory') }}">Back to Inventory</a>
+
+</body>
+</html>
